@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>La Cafetería Mágica</title>
+</head>
+<body>
+    <h1>Bienvenido a La Cafetería Mágica</h1>
+
+    <label for="nombreCliente">Ingrese su nombre:</label>
+    <input type="text" id="nombreCliente" placeholder="Tu nombre...">
+    <button onclick="saludar()">Saludar</button>
+    <p id="mensajeSaludo"></p>
+
+    <hr>
+
+    <h3>Calcular precio total de dos productos (COP)</h3>
+    <label for="precio1">Precio del primer producto (COP):</label>
+    <input type="number" id="precio1" placeholder="Ej: 5500">
+    <br>
+    <label for="precio2">Precio del segundo producto (COP):</label>
+    <input type="number" id="precio2" placeholder="Ej: 3200">
+    <br>
+    <button onclick="mostrarTotal()">Calcular Total</button>
+    <p id="resultadoTotal"></p>
+
+    <script>
+
+        function saludar() {
+            let nombre = document.getElementById("nombreCliente").value;
+            if (nombre.trim() === "") {
+                nombre = "Mi mejor cliente";
+            }
+            document.getElementById("mensajeSaludo").textContent = `¡Bienvenido, ${nombre}!`;
+        }
+
+
+        function calcularTotal(precio1, precio2) {
+            return precio1 + precio2;
+        }
+
+        function mostrarTotal() {
+            let p1 = parseFloat(document.getElementById("precio1").value) || 0;
+            let p2 = parseFloat(document.getElementById("precio2").value) || 0;
+            let total = calcularTotal(p1, p2);
+            document.getElementById("resultadoTotal").textContent = `El precio total es: $${total.toLocaleString('es-CO')} COP`;
+        }
+    </script>
+</body>
+</html>
